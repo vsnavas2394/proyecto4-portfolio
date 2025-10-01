@@ -1,0 +1,161 @@
+
+//======= Skills — MOVIL=======//
+
+.skills {
+  position: relative;
+  text-align: center;
+  color: $white;
+  padding-bottom: 4rem; 
+
+  .skills__line {
+    border: none;
+    border-top: 3px solid $grey-light;
+    margin: 2rem auto;
+    width: 90%;
+  }
+
+  .skills__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    .skill {
+      margin-bottom: 15px;
+
+      .skill__name {
+        font-size: 32px;   
+        font-weight: bold;
+      }
+
+      .skill__xp {
+        font-size: 16px;   
+        color: $grey-light;
+        margin-top: 0.10rem;
+      }
+    }
+  }
+
+  // Decorativo (móvil)
+  .decor--rings {
+    position: absolute;
+    top: 615px;
+    right: 0;
+    width: 200px;
+    pointer-events: none;
+    z-index: 1; 
+  }
+
+ // Ocultar version desktop//
+  .decor--rings-desktop {
+    display: none;
+  }
+}
+
+
+//======= Skills — TABLET=======//
+
+@include breakpoint(tablet) {
+  .skills {
+    text-align: left;
+    padding-bottom: 2rem; 
+
+    .skills__list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 2rem 4rem;
+      margin-left: 30px;
+
+      .skill {
+        margin-bottom: 0;
+
+        .skill__name { 
+          font-size: 48px;
+         }
+        .skill__xp   { 
+          font-size: 18px; 
+        }
+      }
+
+      // Ocultar version desktop//
+      .decor--rings-desktop {
+      display: none;
+      }
+    }
+
+    //==== Lineas DECORATIVAS ====//
+    .skills__line:first-of-type { 
+      display: block; 
+      width: 93%;
+    }
+    .skills__line:last-of-type  {
+       display: none; 
+      }
+
+    //==== Decorativo- tablet=====//
+    .decor--rings {
+      top: 1020px; 
+      right: 0px;
+      width: 200px;
+    }
+  }
+}
+
+//======= Skills — DESKTOP=======//
+@include breakpoint(desktop) {
+  .skills {
+    margin: 0 auto;
+    text-align: left;
+    padding-bottom: 3rem;
+
+    .skills__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);  
+      column-gap: 80px;                       
+      row-gap: 3.5rem;                      
+      margin-left: 120px;
+      margin-right: 250px;                       
+
+      .skill {
+        margin-bottom: 0;
+
+        // Tamano de Titulo y <p> //
+        .skill__name { 
+          font-size: 44px;                    
+          font-weight: bold;
+        }
+        .skill__xp { 
+          font-size: 18px;                    
+          margin-top: 0.15rem;                
+          color: $grey-light;
+        }
+      }
+    }
+  
+    .skills__line:first-of-type { 
+      display: block; 
+      width: 80%;
+      margin-left: 120px;
+    }
+    .skills__line:last-of-type  { 
+      display: none; 
+    }
+
+    // Nuevos anillos para version desktop // 
+    .decor--rings-desktop {
+      display: block;            
+      position: absolute;        
+      top: 870px;                
+      right: calc((100vw - 1200px) / 2 * -1);
+      width: 280px;              
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    // Ocultar los anillos de la otra version //
+    .decor--rings {
+      display: none; 
+    }
+
+  }
+}
+

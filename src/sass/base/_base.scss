@@ -1,0 +1,10 @@
+@import 'animations';
+@import 'reset';
+@import 'typography';
+
+body {
+  background-color: $black; 
+  color: $white;            
+  font-family: $primary-font;
+  line-height: 1.6;
+}

@@ -1,0 +1,142 @@
+// ---- Footer Principal ---- //
+.footer-principal {
+  background-color: $grey;   
+  color: $white;
+  padding: 40px 0;
+  text-align: center;
+  position: relative;
+
+  // ----Linea gris del footer ---//
+  &::before {
+    content: "";
+    display: block;
+    width: 90%;                
+    height: 3px;               
+    background-color: $grey-light;
+    margin: 0 auto 40px;       
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; 
+  }
+
+  //---Logo---//
+  .logo {
+    img {
+      max-width: 80%;
+    }
+  }
+
+  //---Social icons-----//
+  .__social-icons {
+    display: flex;
+    gap: 24px;       
+    justify-content: center;
+    align-items: center;
+
+    .icon {                 
+      width: 24px;         
+      height: 24px;
+      display: block;
+      color: $white;        
+    }
+
+  }
+}
+
+
+// ======= FOOTER — TABLET =======//
+@include breakpoint(tablet) {
+  .footer-principal {
+    text-align: left;          
+
+    // --- Linea gris superior ----//
+    &::before {
+      width: 95%;
+      margin: 0 auto 24px;
+    }
+
+    .container {
+      flex-direction: row;      
+      justify-content: space-between;
+      align-items: center;
+      gap: 0;             
+      width: 90%;         
+      margin: 0 auto;     
+    }
+
+    //----logo ----//
+    .logo img {
+      max-width: 100%;
+    }
+
+    // --- Social Icons ----//
+    .__social-icons {
+      justify-content: flex-end;
+      gap: 30px;
+
+      .icon {
+        width: 26px;        
+        height: 26px;
+        color: $white;      
+        display: block;
+      }
+    }
+  }
+}
+
+
+// ========== FOOTER — DESKTOP ==========//
+@include breakpoint(desktop) {
+  .footer-principal {
+    padding: 48px 0;            
+    text-align: left;     
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 100px;
+
+    // ---- Linea gris superior ---//
+    &::before {
+      width: 80%;              
+      max-width: 1100px;       
+      margin: 0 auto 28px;     
+    }
+
+    // --- Contenedor --- //
+    .container {
+      width: 80%;               
+      max-width: 1100px;        
+      margin: 0 auto;           
+      flex-direction: row;      
+      justify-content: space-between;
+      align-items: center;
+      gap: 0;
+    }
+
+    // ---- logo --- //
+    .logo img {
+      max-width: 100%;
+    }
+
+    // --- Social Icons ---///
+    .__social-icons {
+      gap: 32px;
+
+      .icon {                
+        width: 26px;        
+        height: 26px;
+        display: block;
+        color: $white;        
+      }
+
+      // Hover para los icons de color $green //
+      a:hover .icon,
+      a:focus-visible .icon {
+        color: $green;        
+      }
+    }
+  }
+}

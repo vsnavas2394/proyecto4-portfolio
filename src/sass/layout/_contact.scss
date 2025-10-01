@@ -1,0 +1,286 @@
+//----Contacto ----//
+.contact {
+ position: relative;   
+  
+  // titulo //
+  h2 {
+    text-align: center;
+    color: $white;
+    font-size: 40px;  
+    font-weight: 800;     
+    line-height: 1.2;
+    padding-top: 30px;
+    margin-bottom: 10px;
+  }
+  
+   //--Parrafo--//
+    p {
+    text-align: center;
+    color: $grey-light;   
+    font-size: 16px;
+    line-height: 1.4;     
+    max-width: 350px;     
+    margin-left: 30px;
+    margin-right: auto;
+    margin-bottom: 25px;  
+  }
+
+ // ---- Formulario ---//
+  .contact__contenido {
+    max-width: 520px;     
+    margin: 0 auto;       
+    padding: 0 16px;      
+    
+  }
+
+  .contact__form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 28px auto 0;  
+    max-width: 520px;     
+
+    // Cada campo (label envuelve al control) ---//
+    label {
+      width: 100%;
+      margin-bottom: 26px; 
+      text-align: left;    
+   }
+
+    //---Titulo de NAME, EMAIL, MESSAGE ---//
+    .formulario__label {
+      display: block;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: 300;      
+      letter-spacing: 1.5px; 
+      color: $grey-light;
+      padding-left: 25px;     
+    }
+
+    //--- Inputs y textarea con línea inferior---//
+    .formulario__control {
+      width: 100%;                
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid $grey-light; 
+      color: $white;
+      font-size: 16px;
+      line-height: 1.4;
+      outline: none;
+      caret-color: $green;
+
+
+      // --- Letras del formulario - relleno ---///
+      &::placeholder {
+        color: rgba($grey-light, 0.6);
+      }
+
+      &:focus {
+        border-bottom-color: $green; 
+      }
+    }
+
+    // --- Texto Formulario ---///
+    textarea.formulario__control {
+      resize: vertical;
+      min-height: 120px;
+    }
+  }
+
+ // --- Decoracion anillos formulario --//
+  .decor-rings-formulario {
+    position: absolute;
+    bottom: 55px;
+    left: 0;
+    top: auto;
+    right: auto;
+    max-width: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .decor-rings-formulario--desktop {
+    display: none;
+  }
+
+}
+
+// ---- Botón enviar ---- //
+.btn-formulario {
+  background: none;
+  border: none;
+  color: $white;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 2px;
+  position: relative;
+  padding-bottom: 6px;  
+  margin-bottom: 60px;
+
+
+  // Línea verde debajo
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: $green;
+    
+
+  }
+
+  // Hover: texto cambia de color
+  &:hover {
+    color: $green;
+  }
+
+  
+}
+
+
+// ======Version - TABLET =========//
+@include breakpoint(tablet) {
+  .contact {
+    // ---- Titulo y parrafo----//
+    h2 {
+      font-size: 72px;          
+      padding-top: 40px;        
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 18px;          
+      line-height: 1.6;         
+      max-width: 450px;         
+      margin-left: auto;        
+      margin-right: auto;       
+      margin-bottom: 32px;      
+      text-align: center;
+    }
+
+    //-----Contenido ---//
+    .contact__contenido {
+      max-width: 720px;          
+      padding: 0 24px;           
+    }
+
+    // --- Formulario ---- //
+    .contact__form {
+      max-width: 530px;      
+      margin-top: 36px;      
+      align-items: flex-end;
+
+      label {
+        margin-bottom: 25px;     
+      }
+
+      .formulario__label {
+        font-size: 16px;         
+        letter-spacing: 2px;     
+        padding-left: 20px;      
+      }
+
+      .formulario__control {
+        font-size: 18px;         
+        line-height: 1.6;
+      }
+    }
+
+    //----- Decorativo - tablet -----//
+    .decor-rings-formulario {
+      bottom: 0;                 
+      left: 0;                
+      right: 0;
+      max-width: 260px;       
+      opacity: 0.9;          
+    }
+
+    .decor-rings-formulario--desktop {
+    display: none;
+  }
+
+  }
+
+  //---- Boton formulario - Tablet ---//
+  .btn-formulario {
+    font-size: 18px;             
+    letter-spacing: 2.5px;
+    margin-bottom: 80px;         
+  }
+}
+
+
+// ====== Contact — DESKTOP ====== //
+@include breakpoint(desktop) {
+  .contact {
+    // --- Ocultar anillos de version movil y tablet ---//
+    .decor-rings-formulario {
+      display: none;
+    }
+
+    // --- formato de los anillos ---//
+    .decor-rings-formulario--desktop {
+      display: block;
+      position: absolute;
+      left: 0;          
+      bottom: 30px;     
+      width: 310px;     
+      max-width: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .btn-formulario {
+      margin-bottom: 0px;
+    }  
+
+
+    //--- Contenido del formulario ---//
+    .contact__contenido {
+      max-width: 1100px;          
+      padding: 20px 70px;            
+      margin: 0 auto;             
+      display: grid;              
+      grid-template-columns: 1fr 1fr;  
+      column-gap: 60px;         
+      align-items: start;        
+      grid-template-areas: "left form";        
+      row-gap: 0px;  
+    }
+
+    // Titulo de la izquierda <h2> //
+    .contact__contenido h2 {
+      grid-area: left;          
+      text-align: left;          
+      margin-bottom: 10px;       
+      font-size: 88px;
+    }
+
+    // Parrafo de la izquierda //
+    .contact__contenido p {
+      grid-area: left;           
+      text-align: left;          
+      max-width: 520px;          
+      margin-left: 0;            
+      margin-right: 0;           
+      margin-bottom: 24px;       
+      margin-top: 180px;
+      font-size: 18px;
+    }
+
+    // Formulario de la derecha //
+    .contact__form {
+      grid-area: form;           
+      max-width: 450px;          
+      margin: 0 0 0 auto;         
+      align-items: flex-end;
+      margin-top: 50px;
+      margin-left: 20px;      
+    }
+  }
+}
+

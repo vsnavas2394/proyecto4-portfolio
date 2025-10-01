@@ -1,0 +1,355 @@
+// --- version MOVIL ---//
+// --- Texto section Intro ---//
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   
+}
+
+
+//---Imagen Principal ADAM --//
+.hero__portrait {
+  display: flex;
+  justify-content: center;
+  margin: 2rem auto;
+  max-width: 100%;
+  
+  img {
+    width: 200px; 
+    height: auto;
+  }
+}
+
+// DECORATIVOS - Anillos y circulo //
+.decor {
+  position: absolute;
+  top: 50%;                
+  transform: translateY(-50%);
+  z-index: -1;             
+  pointer-events: none;  
+}
+
+.decor--left {
+  left: 0;
+  position: absolute;
+  top: 200px;
+}
+
+.decor--right {
+  right: 0;
+  position: absolute;
+  top:350px;
+}
+
+// --- Ocultar las otras versiones ---//
+.decor--left-tablet,
+.decor--left-desktop,
+.decor--right-desktop {
+  display: none;
+}
+
+
+
+//----h1---//
+.hero__title {
+  text-align: center;
+  font-size: 40px;       
+  font-weight: bold;
+  line-height: 1.2;
+  color: $white;           
+  max-width: 350px;
+  margin-left: 10px;
+
+  .u-underline {
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;       
+      width: 100%;
+      height: 4px;        
+      background-color: $green;
+    }
+  }
+
+  //--- Ocultar <br> ---//
+  & br {
+    display: none;
+  }
+}
+
+//---p----//
+.hero__text {
+  text-align: center;      
+  max-width: 370px;        
+  padding-left: 10px;
+  padding-right: 5px;
+  padding-top: 20px;
+  font-size: 16px; 
+  font-weight: 400;        
+  line-height: 1.6;        
+  color: $grey-light;          
+}
+
+
+//----Boton contact me ---//
+.btn-contact-me {
+  display: inline-block;
+  text-transform: uppercase;   
+  font-size: 16px;
+  color: $white;                 
+  text-decoration: none;
+  position: relative;
+  letter-spacing: 2px;         
+  padding-bottom: 10px;   
+  margin-top: 25px;  
+  margin-bottom: 50px;    
+
+  // Línea verde debajo
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background-color: $green;
+  }
+
+  // Hover efecto
+  &:hover {
+    color: $green;             
+  }
+}
+
+
+// ====== Version TABLET ===== //
+@include breakpoint(tablet) {
+  .hero::after { content: ""; display: block; clear: both; }
+
+  // --- Imagen a la DERECHA ---//
+  .hero__portrait {
+    float: right;
+    width: 420px;;
+    margin: 0 0 0 0px;  
+    position: relative; 
+    z-index: 1;
+  }
+
+  .hero__portrait img {
+    width: 100%;
+    height: 540px;
+    background-color: $grey;
+  }
+
+  //--- IZQUIERDA: h1 + p + boton ---//
+  .hero__intro {
+    float: left;
+    margin-top: 20px;
+    width: 58%;
+    align-items: flex-start; 
+    margin-right: -48px;     
+    position: relative;
+    z-index: 2;            
+  }
+
+  .hero__title{
+    position: relative;
+    z-index: 3;                        
+    max-width: none;
+    width: 500px;
+    margin-right: -80px;            
+    text-align: left;
+    padding-left: 30px;
+    font-size: 72px;
+    padding-top: 40px;
+
+    //--- Mostrar <br> ---//
+    & br {
+      display: inline;
+    }
+
+    //--- linea verder "Adam Keyes"---//
+    .u-underline::after {
+      height: 10px; 
+    }
+
+  }
+
+  .hero__text { 
+    padding-top: 55px;
+    text-align: left;
+    padding-left: 30px;
+    padding-bottom: 30px;
+  }
+
+  .btn-contact-me {
+    align-self: flex-start;
+    padding-left: 30px;
+    margin-bottom: 70px;
+
+    &::after {
+      width: 80%; 
+      margin-left: 30px;
+    }
+  }
+
+  // DECORATIVOS - Anillos y circulo //
+  //--- Circulo ---//
+  .decor {
+    position: absolute;
+    top: 43.5%;                
+    transform: translateY(-50%);
+    pointer-events: none;    
+  }
+
+  .decor--right {
+    right: 0;
+    position:absolute; 
+    z-index: 3;
+  }
+
+  //--- Anillo de la izquierda ---//
+ .decor--left,
+ .decor--left-tablet{
+    display: none;
+  }
+  
+.decor--left-tablet {
+    display: block;     // mostras anillos//
+    left: 0;
+    position: absolute;
+    top: 160px;
+    width: 290px;
+    z-index: -1;
+  }
+}
+
+
+// ==== Version DESKTOP ==== //
+@include breakpoint(desktop) {
+
+// --- Limitar la pagina para mantener los posiciones correctas correctos ---//
+.hero {
+  position: relative;    
+  max-width: 1200px;      
+  margin: 0 auto;       
+}
+
+.hero::after { content: ""; display: block; clear: both; }
+
+  // --- Imagen a la DERECHA ---//
+  .hero__portrait {
+    float: right;
+    width: 480px;;
+    position: relative; 
+    z-index: 1;
+    padding-right: 120px;
+  }
+
+  .hero__portrait img {
+    width: 100%;
+    height: 540px;
+    background-color: $grey;
+  }
+
+  //--- IZQUIERDA: h1 + p + boton ---//
+  .hero__intro {
+    float: left;
+    margin-top: 20px;
+    width: 58%;
+    align-items: flex-start; 
+    margin-right: -48px;     
+    position: relative;
+    z-index: 2;            
+  }
+
+  .hero__title{
+    position: relative;
+    z-index: 3;                        
+    max-width: none;
+    width: 800px;
+    margin-right: -80px;            
+    text-align: left;
+    padding-left: 120px;
+    font-size: 73px;
+    padding-top: 40px;
+
+    //--- Mostrar <br> ---//
+    & br {
+      display: none;
+    }
+
+    //--- linea verder "Adam Keyes"---//
+    .u-underline::after {
+      height: 8px; 
+    }
+  }
+
+  .hero__text { 
+    padding-top: 55px;
+    font-size: 18px;
+    text-align: left;
+    padding-left: 120px;
+    padding-bottom: 30px;
+    max-width: 550px;
+  }
+
+  .btn-contact-me {
+    align-self: flex-start;
+    padding-left: 120px;
+    margin-bottom: 130px;
+    font-size: 16px;
+    font-weight: 500;
+
+    &::after {
+      width: 50%; 
+      margin-left: 120px;
+    }
+  }
+
+  // DECORATIVOS - Anillos y circulo //
+  //--- Circulo ---//
+  .decor {
+    position: absolute;
+    top: 43.5%;                
+    transform: translateY(-50%);
+    pointer-events: none;    
+  }
+
+  .decor--right {
+    right: 0;
+    position:absolute; 
+    z-index: 3;
+  }
+
+   //--- Anillo de la izquierda ---//
+  .decor--left,
+  .decor--left-tablet,
+  .decor--right {      
+    display: none;
+  }
+
+  .decor--left-desktop,
+  .decor--right-desktop {
+    display: block;     // mostrar versiones desktop
+    position: absolute; 
+  }
+
+
+  .decor--left-desktop {
+    left: 0;
+    top: 165px;
+    width: 360px;
+    z-index: -1;
+  }
+  .decor--right-desktop {
+    right: 35%;
+    top: 55%;
+    z-index: 3;        
+  }
+
+}
